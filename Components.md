@@ -119,5 +119,3 @@ Props:
 - Hide native buttons when the current screen should not expose that action.
 - Button components are safe outside Telegram because all WebApp access is guarded.
 
-Next: [Hooks Overview](Hooks-Overview)
-
