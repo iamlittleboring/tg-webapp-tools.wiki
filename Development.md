@@ -89,5 +89,3 @@ When public API changes:
 - update examples if the usage pattern changed;
 - mention compatibility or SSR behavior when it matters.
 
-Next: [Release Checklist](Release-Checklist)
-
