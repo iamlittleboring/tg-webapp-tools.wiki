@@ -74,5 +74,4 @@ For method signatures and details, see [Hooks Reference](Hooks-Reference).
 | `useDeviceOrientation()` | Starts and stops device orientation tracking. |
 | `useGyroscope()` | Starts and stops gyroscope tracking. |
 
-Next: [Hooks Reference](Hooks-Reference)
 
