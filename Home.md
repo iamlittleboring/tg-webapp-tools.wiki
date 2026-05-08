@@ -1,5 +1,3 @@
-# tg-webapp-tools
-
 Welcome to the `tg-webapp-tools` wiki.
 
 `tg-webapp-tools` is a React and TypeScript helper library for Telegram Mini Apps. It wraps the Telegram WebApp API in React context, hooks, and native button components, so Mini App code can stay compact, typed, and React-friendly.
