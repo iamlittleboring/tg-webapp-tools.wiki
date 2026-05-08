@@ -8,25 +8,12 @@ Install the package and Telegram SDK:
 npm install @iamlittleboring/tg-webapp-tools @twa-dev/sdk
 ```
 
-The consuming app must also provide React:
-
-```bash
-npm install react react-dom
-```
-
-`react`, `react-dom`, and `@twa-dev/sdk` are peer dependencies. They are expected to be installed in the application that uses this package.
-
 ## Telegram Environment
+Add this to your HTML file
 
-Inside Telegram, Mini Apps receive the WebApp object at:
-
-```ts
-window.Telegram.WebApp
 ```
-
-`tg-webapp-tools` reads that object through `WebAppProvider`.
-
-When the app is opened in a normal browser, Storybook, tests, or SSR, Telegram may be unavailable. The provider handles that case by returning `null` instead of crashing.
+<script src="https://telegram.org/js/telegram-web-app.js?62"></script>
+```
 
 ## Root Setup
 
