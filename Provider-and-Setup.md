@@ -95,5 +95,4 @@ const AppShell = () => (
 );
 ```
 
-Next: [Components](Components)
 
