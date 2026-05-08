@@ -112,5 +112,3 @@ export const App = () => (
 );
 ```
 
-Continue with [Provider and Setup](Provider-and-Setup), or jump to [Examples](Examples).
-
