@@ -65,5 +65,4 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 );
 ```
 
-Next: [Getting Started](Getting-Started)
 
