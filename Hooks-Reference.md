@@ -1,8 +1,19 @@
-This page documents hook return values and usage patterns.
+# Hooks Reference
 
-For a shorter categorized list, see [Hooks Overview](Hooks-Overview).
+This page is a compact reference for hooks exported by `tg-webapp-tools`.
 
-## useWebApp
+For the full Telegram WebApp API, parameters, callback shapes, event names, and platform behavior, check:
+
+- [Telegram Mini Apps documentation](https://core.telegram.org/bots/webapps#initializing-mini-apps)
+- [`@twa-dev/types`](https://github.com/twa-dev/types)
+
+The package uses Telegram WebApp types from `@twa-dev/types`, so the most accurate source for exact TypeScript shapes is that repository.
+
+For a categorized list of hooks, see [Hooks Overview](Hooks-Overview). For practical usage, see [Examples](Examples).
+
+## Base
+
+### useWebApp
 
 Returns the current Telegram WebApp instance or `null`.
 
@@ -10,11 +21,11 @@ Returns the current Telegram WebApp instance or `null`.
 const webApp = useWebApp();
 ```
 
-Use this for direct access to Telegram APIs.
+Use this when you need direct access to the Telegram API.
 
-## useWebAppEvent
+### useWebAppEvent
 
-Subscribes to a Telegram WebApp event and unsubscribes on cleanup.
+Subscribes to a Telegram WebApp event and unsubscribes automatically.
 
 ```tsx
 useWebAppEvent("viewportChanged", (event) => {
@@ -22,166 +33,133 @@ useWebAppEvent("viewportChanged", (event) => {
 });
 ```
 
-Signature:
+Event names and payload types come from `@twa-dev/types`.
 
-```ts
-useWebAppEvent<T extends EventNames>(
-    eventName: T,
-    callback?: (params: EventParams[T]) => unknown
-): void
-```
-
-## Lifecycle Hooks
+## Lifecycle and Window
 
 ### useReady
+
+Calls `webApp.ready()`.
 
 ```tsx
 const ready = useReady();
 ready();
 ```
 
-Calls `webApp.ready()`.
-
 ### useClose
+
+Closes the Mini App.
 
 ```tsx
 const close = useClose();
 close();
 ```
 
-Calls `webApp.close()`.
-
 ### useExpand
+
+Expands the Mini App viewport.
 
 ```tsx
 const expand = useExpand();
 expand();
 ```
 
-Calls `webApp.expand()`.
-
 ### useFullscreen
 
+Requests or exits fullscreen mode.
+
 ```tsx
-const fullscreen = useFullscreen();
+const { request, exit } = useFullscreen();
 
-fullscreen.request();
-fullscreen.exit();
-```
-
-Returns:
-
-```ts
-{
-    request: () => void | undefined;
-    exit: () => void | undefined;
-}
+request();
+exit();
 ```
 
 ### useOrientationLock
 
-```tsx
-const orientation = useOrientationLock();
+Locks or unlocks screen orientation.
 
-orientation.lock();
-orientation.unlock();
+```tsx
+const { lock, unlock } = useOrientationLock();
+
+lock();
+unlock();
 ```
 
 ### useVerticalSwipes
 
-```tsx
-const swipes = useVerticalSwipes();
+Controls Telegram vertical swipes.
 
-swipes.enable();
-swipes.disable();
-swipes.setEnabled(false);
+```tsx
+const { enable, disable, setEnabled } = useVerticalSwipes();
+
+enable();
+disable();
+setEnabled(false);
 ```
 
 ### useClosingConfirmation
 
-```tsx
-const confirmation = useClosingConfirmation();
+Controls Telegram closing confirmation.
 
-confirmation.enable();
-confirmation.disable();
-confirmation.setEnabled(true);
+```tsx
+const { enable, disable, setEnabled } = useClosingConfirmation();
+
+enable();
+disable();
+setEnabled(true);
 ```
 
-## Data Hooks
+## Data and Layout
 
 ### useInitData
+
+Returns raw and parsed Telegram init data.
 
 ```tsx
 const { raw, unsafe } = useInitData();
 ```
 
-Returns:
-
-```ts
-{
-    raw: string;
-    unsafe: WebAppInitData | null;
-}
-```
-
-Important: validate `raw` init data on the backend before trusting user identity.
+Validate `raw` init data on the backend before trusting user identity or permissions.
 
 ### useViewport
 
+Returns viewport state.
+
 ```tsx
-const viewport = useViewport();
-```
-
-Returns:
-
-```ts
-{
-    isExpanded: boolean;
-    height: number;
-    stableHeight: number;
-}
+const { isExpanded, height, stableHeight } = useViewport();
 ```
 
 ### useThemeParams
+
+Returns Telegram theme params or `null`.
 
 ```tsx
 const theme = useThemeParams();
 ```
 
-Returns Telegram theme params or `null`.
-
 ### useSafeAreaInsets
+
+Returns safe area and content safe area insets.
 
 ```tsx
 const { safeAreaInset, contentSafeAreaInset } = useSafeAreaInsets();
 ```
 
-Returns:
-
-```ts
-{
-    safeAreaInset: SafeAreaInset | null;
-    contentSafeAreaInset: SafeAreaInset | null;
-}
-```
-
-## UI Hooks
+## UI
 
 ### useShowAlert
 
+Shows a Telegram alert.
+
 ```tsx
 const showAlert = useShowAlert();
-
 showAlert("Saved");
 ```
 
-Signature:
-
-```ts
-(message: string, callback?: () => unknown) => void | undefined
-```
-
 ### useShowConfirm
+
+Shows a Telegram confirmation dialog.
 
 ```tsx
 const showConfirm = useShowConfirm();
@@ -194,6 +172,8 @@ showConfirm("Delete item?", (confirmed) => {
 ```
 
 ### useShowPopup
+
+Shows a Telegram popup with custom buttons.
 
 ```tsx
 const showPopup = useShowPopup();
@@ -213,7 +193,11 @@ showPopup(
 );
 ```
 
+Popup params and button types are defined by Telegram and `@twa-dev/types`.
+
 ### useScanQrPopup
+
+Opens or closes the Telegram QR scanner popup.
 
 ```tsx
 const qr = useScanQrPopup();
@@ -225,16 +209,9 @@ qr.show({ text: "Scan QR code" }, (text) => {
 });
 ```
 
-Returns:
-
-```ts
-{
-    show: (params: ScanQrPopupParams, callback?: (text: string) => void | true) => void | undefined;
-    close: () => void | undefined;
-}
-```
-
 ### useReadTextFromClipboard
+
+Reads text from the clipboard through Telegram.
 
 ```tsx
 const readClipboard = useReadTextFromClipboard();
@@ -248,21 +225,25 @@ readClipboard((text) => {
 
 ### useOpenLink
 
+Opens an external link.
+
 ```tsx
 const openLink = useOpenLink();
-
 openLink("https://example.com", true);
 ```
 
 ### useOpenTelegramLink
 
+Opens a Telegram link.
+
 ```tsx
 const openTelegramLink = useOpenTelegramLink();
-
 openTelegramLink("https://t.me/example");
 ```
 
 ### useOpenInvoice
+
+Opens a Telegram invoice.
 
 ```tsx
 const openInvoice = useOpenInvoice();
@@ -274,15 +255,18 @@ openInvoice(invoiceUrl, (status) => {
 
 ### useSendData
 
+Sends data back to the bot.
+
 ```tsx
 const sendData = useSendData();
-
 sendData(JSON.stringify({ action: "checkout", orderId }));
 ```
 
 Prefer strings or JSON-serialized payloads for predictable bot handling.
 
 ### useShareToStory
+
+Shares media to a Telegram story.
 
 ```tsx
 const shareToStory = useShareToStory();
@@ -294,6 +278,8 @@ shareToStory("https://example.com/image.png", {
 
 ### useShareMessage
 
+Shares a prepared Telegram message.
+
 ```tsx
 const shareMessage = useShareMessage();
 
@@ -304,13 +290,14 @@ shareMessage(messageId, (isSent) => {
 
 ### useSwitchInlineQuery
 
+Switches to inline query mode.
+
 ```tsx
 const switchInlineQuery = useSwitchInlineQuery();
-
 switchInlineQuery("hello", ["users", "groups"]);
 ```
 
-Supported chat types:
+Supported chat type strings are defined by this package as:
 
 - `users`
 - `bots`
@@ -320,6 +307,8 @@ Supported chat types:
 ## Permissions and Home Screen
 
 ### useRequestContact
+
+Requests the user's contact.
 
 ```tsx
 const requestContact = useRequestContact();
@@ -331,6 +320,8 @@ requestContact((access, response) => {
 
 ### useRequestWriteAccess
 
+Requests write access for the bot.
+
 ```tsx
 const requestWriteAccess = useRequestWriteAccess();
 
@@ -340,6 +331,8 @@ requestWriteAccess((access) => {
 ```
 
 ### useRequestEmojiStatusAccess
+
+Requests access to set emoji status.
 
 ```tsx
 const requestEmojiStatusAccess = useRequestEmojiStatusAccess();
@@ -351,6 +344,8 @@ requestEmojiStatusAccess((isGranted) => {
 
 ### useSetEmojiStatus
 
+Sets the user's emoji status.
+
 ```tsx
 const setEmojiStatus = useSetEmojiStatus();
 
@@ -361,13 +356,16 @@ setEmojiStatus("emoji-id", 3600, (isSet) => {
 
 ### useAddToHomeScreen
 
+Adds the Mini App to the home screen.
+
 ```tsx
 const addToHomeScreen = useAddToHomeScreen();
-
 addToHomeScreen();
 ```
 
 ### useHomeScreen
+
+Adds the Mini App to the home screen or checks home screen status.
 
 ```tsx
 const homeScreen = useHomeScreen();
@@ -412,20 +410,22 @@ if (result.error) {
 }
 ```
 
-Methods:
+Available methods:
 
-| Method | Returns |
-| --- | --- |
-| `getItem(key)` | `Promise<{ data: string \| null; error: Error \| null }>` |
-| `setItem(key, value)` | `Promise<{ data: boolean \| null; error: Error \| null }>` |
-| `getKeys()` | `Promise<{ data: string[] \| null; error: Error \| null }>` |
-| `getItems(keys)` | `Promise<{ data: Record<string, string> \| null; error: Error \| null }>` |
-| `removeItem(key)` | `Promise<{ data: boolean \| null; error: Error \| null }>` |
-| `removeItems(keys)` | `Promise<{ data: boolean \| null; error: Error \| null }>` |
+- `getItem(key)`
+- `setItem(key, value)`
+- `getKeys()`
+- `getItems(keys)`
+- `removeItem(key)`
+- `removeItems(keys)`
+
+Each method resolves to an object with `data` and `error`.
 
 If Cloud Storage is unavailable, methods resolve with `data: null` and an `Error`.
 
 ## Device Managers
+
+Device manager hooks expose the raw Telegram manager object and small wrappers around common manager methods.
 
 ### useBiometricManager
 
@@ -470,6 +470,8 @@ Returns:
 - `gyroscope`
 - `start(params, callback?)`
 - `stop(callback?)`
+
+Exact params and callback types are available in [`@twa-dev/types`](https://github.com/twa-dev/types).
 
 Next: [Examples](Examples)
 
