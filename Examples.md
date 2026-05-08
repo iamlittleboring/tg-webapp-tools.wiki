@@ -265,5 +265,4 @@ export const ShareStoryButton = () => {
 };
 ```
 
-Next: [SSR and Compatibility](SSR-and-Compatibility)
 
