@@ -24,9 +24,7 @@ Welcome to the `tg-webapp-tools` wiki.
 - [Hooks Overview](Hooks-Overview)
 - [Hooks Reference](Hooks-Reference)
 - [Examples](Examples)
-- [SSR and Compatibility](SSR-and-Compatibility)
 - [Development](Development)
-- [Release Checklist](Release-Checklist)
 
 ## Minimal Example
 
