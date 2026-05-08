@@ -472,6 +472,3 @@ Returns:
 - `stop(callback?)`
 
 Exact params and callback types are available in [`@twa-dev/types`](https://github.com/twa-dev/types).
-
-Next: [Examples](Examples)
-
