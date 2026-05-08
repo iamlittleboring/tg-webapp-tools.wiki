@@ -22,11 +22,6 @@ The package root exports:
 - button components from `src/buttons`
 - `SetupWebApp`
 
-The published package points to:
-
-- `dist/index.js`
-- `dist/index.d.ts`
-
 ## Scripts
 
 Build the package:
@@ -46,18 +41,6 @@ Before publishing, `prepublishOnly` runs:
 ```bash
 npm run build
 ```
-
-## TypeScript
-
-Important TypeScript settings:
-
-- `target`: `ES2018`
-- `module`: `ESNext`
-- `jsx`: `react-jsx`
-- `strict`: `true`
-- `declaration`: `true`
-- `outDir`: `dist`
-- `include`: `src`
 
 ## Adding a Hook
 
