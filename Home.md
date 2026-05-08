@@ -13,8 +13,8 @@ Welcome to the `tg-webapp-tools` wiki.
 
 ## Repository
 
-- GitHub repository: [iamlittleboring/tg-webapp-tools](https://github.com/iamlittleboring/tg-webapp-tools)
-- npm package: `@iamlittleboring/tg-webapp-tools`
+- GitHub repository: [@iamlittleboring/tg-webapp-tools](https://github.com/iamlittleboring/tg-webapp-tools)
+- npm package: [@iamlittleboring/tg-webapp-tools](https://www.npmjs.com/package/@iamlittleboring/tg-webapp-tools)
 
 ## Wiki Pages
 
